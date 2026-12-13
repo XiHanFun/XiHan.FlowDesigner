@@ -15,13 +15,13 @@ catalog:
   '@arethetypeswrong/cli': ^0.18.0
   '@changesets/cli': ^2.31.0
   '@types/node': ^24.10.0
-  eslint: ^10.12.0
+  eslint: ^10.17.0
   oxlint: ^1.88.0
   publint: ^0.3.25
   tsdown: ~0.22.0
   jsdom: ^27.0.0
   typescript: ^6.0.3
-  vitest: ^4.1.11
+  vitest: ^4.1.12
   vite: ^8.3.4
   # —— @xihan-ui：各包的 peerDependencies 写与这里相同的范围，开发与测试装这里的版本 ——
   '@xihan-ui/core': ^6.0.1
@@ -47,3 +47,7 @@ minimumReleaseAgeExclude:
   - '@xihan-ui/tokens@6.0.1'
   - '@xihan-ui/viz@6.0.1'
   - '@xihan-ui/web-components@6.0.1'
+
+overrides:
+  # 上游的范围停在有安全公告的 katex 0.16；micromark-extension-math 放宽范围后删掉这一条
+  micromark-extension-math>katex: ^0.19.1
