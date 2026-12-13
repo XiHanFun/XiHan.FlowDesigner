@@ -13,7 +13,7 @@
 
 ## 开始
 
-- [更新日志](https://flow.docs.xihanfun.com/changelog): 本页记录曦寒流程设计器各版本的变更，只收使用者能感知的改动。
+- [更新日志](https://flow.docs.xihanfun.com/changelog): 只记录使用者能感知的变更，按 新增 / 调整 / 优化 / 修复 / 移除 排列，要动手的事写在各版的「升级须知」里。
 - [曦寒流程设计器](https://flow.docs.xihanfun.com/): 框架无关的流程图查看与设计
 - [介绍](https://flow.docs.xihanfun.com/introduction): 曦寒流程设计器（XiHan.FlowDesigner）是一款框架无关的流程设计器：以原生 Web Components 交付，用查看器显示流程与每个节点的运行状态，用设计器可视化编辑流程。
 - [快速开始](https://flow.docs.xihanfun.com/quickstart): 这一页在任意前端项目里装上运行时，把一张费用审批流显示出来，再逐步标出各节点的运行状态。
