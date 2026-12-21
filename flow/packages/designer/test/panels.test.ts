@@ -10,7 +10,7 @@ import type { FlowDesignerContext, FlowDesignerExtension, XhFlowDesigner } from 
 import { setXhConfig } from '@xihan-ui/web-components'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { defineFlowDesigner, FLOW_DESIGNER_HELP_URL } from '../src'
-import { definitions, hidePanel, mount, move, panelTool, part, placeCanvas, press, release, unmountAll } from './helpers'
+import { definitions, hidePanel, isDisabled, mount, move, panelTool, part, placeCanvas, press, release, unmountAll } from './helpers'
 
 defineFlowDesigner()
 
@@ -43,7 +43,7 @@ describe('工具栏', () => {
     expect(designer.querySelector('xh-toolbar [data-xh-part="root"]')!.getAttribute('aria-label')).toBe('Designer actions')
     expect(toolbarItem(designer, 'undo').textContent).toBe('Undo')
     const disabled = (): string[] => ['undo', 'redo', 'delete', 'duplicate', 'align-left', 'distribute-horizontal', 'auto-layout', 'zoom-in']
-      .filter(command => toolbarItem(designer, command).disabled)
+      .filter(command => isDisabled(toolbarItem(designer, command)))
     expect(disabled()).toEqual(['undo', 'redo', 'delete', 'duplicate', 'align-left', 'distribute-horizontal'])
 
     designer.select({ nodes: ['s', 't'] })

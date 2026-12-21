@@ -9,7 +9,7 @@ import type { DesignerImportSource } from '@xihan-ui/designer-kit'
 import type { FlowDesignerEventMap, FlowDesignerExporter, FlowDesignerExtension, FlowDesignerImporter, FlowImportResult, XhFlowDesigner } from '../src'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { defineFlowDesigner } from '../src'
-import { mount, nodes, part, placeCanvas, sample, unmountAll } from './helpers'
+import { isDisabled, mount, nodes, part, placeCanvas, sample, unmountAll } from './helpers'
 
 defineFlowDesigner()
 
@@ -274,7 +274,7 @@ describe('打开文件', () => {
     })
     readonly.openFile()
     expect(picker.opened()).toBe(0)
-    expect(readonly.querySelector<HTMLButtonElement>('[data-part="command-bar"] button[value="open-file"]')!.disabled).toBe(true)
+    expect(isDisabled(readonly.querySelector<HTMLButtonElement>('[data-part="command-bar"] button[value="open-file"]')!)).toBe(true)
 
     readonly.readonly = false
     readonly.openFile()
@@ -329,7 +329,7 @@ describe('导出', () => {
     expect(toolbarItems(designer).slice(-3)).toEqual(['export-png', 'export-svg', 'panels'])
     designer.schema = { version: 1, nodes: [], edges: [] }
     await designer.updateComplete
-    expect(designer.querySelector<HTMLButtonElement>('[data-part="command-bar"] button[value="export-svg"]')!.disabled).toBe(true)
+    expect(isDisabled(designer.querySelector<HTMLButtonElement>('[data-part="command-bar"] button[value="export-svg"]')!)).toBe(true)
   })
 
   it('导出命令派发可取消的 export 事件：取消后不下载，没取消时存成 flow.svg', async () => {

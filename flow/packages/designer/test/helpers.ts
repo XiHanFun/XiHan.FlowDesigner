@@ -91,3 +91,8 @@ export async function hidePanel(designer: XhFlowDesigner, panel: string): Promis
   await designer.updateComplete
   await frame.updateComplete
 }
+
+/** 工具栏上的按钮此刻不可用：外壳写 aria-disabled，按钮照样能停焦点。 */
+export function isDisabled(button: Element): boolean {
+  return button.getAttribute('aria-disabled') === 'true'
+}
