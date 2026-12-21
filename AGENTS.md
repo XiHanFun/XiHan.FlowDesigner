@@ -46,11 +46,10 @@ Node.js 与 pnpm 的最低版本见 `flow/package.json` 的 `engines`，其余�
 └─ flow/                           # pnpm monorepo 根
    ├─ .changeset/                 # changesets 配置与待发布的变更集
    ├─ scripts/release/            # 发版脚本：VersionUpgrade、锁步与标签核对、产物契约、预发布版跟上 latest、冒烟（smoke/ 是冒烟用的宿主项目模板）
-   ├─ packages/
-   │  ├─ core/                    # @xihan-flow/core：模型层，纯 TS，不碰 DOM
-   │  ├─ runtime/                 # @xihan-flow/runtime：业务页面用的运行时元素
-   │  └─ designer/                # @xihan-flow/designer：设计器元素
-   └─ playground/                 # @xihan-flow/playground：开发预览页（private，不发布）
+   └─ packages/
+      ├─ core/                    # @xihan-flow/core：模型层，纯 TS，不碰 DOM
+      ├─ runtime/                 # @xihan-flow/runtime：业务页面用的运行时元素
+      └─ designer/                # @xihan-flow/designer：设计器元素
 ```
 
 仓库根没有 package.json，库命令在 `flow/` 执行，文档站命令在 `docs/` 执行。
@@ -60,7 +59,7 @@ Node.js 与 pnpm 的最低版本见 `flow/package.json` 的 `engines`，其余�
 | 任务 | 命令 |
 | --- | --- |
 | 安装 | `pnpm install --frozen-lockfile` |
-| 开发预览 | `pnpm dev`（http://localhost:5190） |
+| 开发预览 | 构建后在 `docs/` 跑 `pnpm dev`，打开 `/preview` |
 | 构建 | `pnpm build` |
 | 类型检查 | `pnpm typecheck` |
 | 单测 | `pnpm test` |
@@ -71,10 +70,7 @@ Node.js 与 pnpm 的最低版本见 `flow/package.json` 的 `engines`，其余�
 
 `pnpm build` 按依赖拓扑依次构建 core、runtime、designer。runtime 与 designer 经包的 `exports` 读取上游 dist，改了上游先重建再验证下游。
 
-开发预览页在 `flow/playground`，用 Vite 起在 5190 端口（strictPort）：页面上分「查看器」「设计器」两个页签，用同一份示例审批流演示运行状态、高亮、拖动、连线、撤销与中文语言包。
-它直接引用三个包的源码，改了源码即时生效，不必先 `pnpm build`；`@xihan-ui/*` 用 npm 上的正式包，装好依赖就能 `pnpm dev`。
-
-这是开发预览，不是产品：页面只用 UI 的令牌、皮肤与元素，不另写一套样式，也不进任何发布物。
+界面改动在文档站的整页预览里看：先在 `flow/` 构建（只改了一个包就只构建它，如 `pnpm --filter @xihan-flow/designer build`），再在 `docs/` 跑 `pnpm dev`，打开 `/preview`。根仓 `.claude/launch.json` 登记为 `xihan-docs-flow`，地址是 http://localhost:5188/preview。文档站经 `link:` 读各包的 dist，改了源码要重新构建才看得到。
 
 ## 文档站（`docs/`）
 

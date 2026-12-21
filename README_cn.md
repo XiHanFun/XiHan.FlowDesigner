@@ -68,10 +68,13 @@ document.body.append(viewer)
 
 ## 本地开发
 
-需 Node.js 24+ 与 pnpm 11+，开发预览页位于 `http://localhost:5190`。
+需 Node.js 24+ 与 pnpm 11+。先构建各包，再启动文档站，在 `http://localhost:5173/preview` 预览设计器。
 
 ```bash
 cd flow
+pnpm install
+pnpm build
+cd ../docs
 pnpm install
 pnpm dev
 ```
