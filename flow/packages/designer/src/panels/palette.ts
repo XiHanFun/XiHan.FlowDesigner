@@ -3,7 +3,7 @@
  * Licensed under the MIT License. See LICENSE in the project root for license information.
  */
 
-// 设计器的物料面板：节点类型按 category 分组交给 <xh-designer-palette>，扩展的物料来源现取的分组接在后面。点内置条目在
+// 设计器的物料面板：节点类型按 category 分组交给 <xh-designer-palette>，顶部可以按名称搜索，扩展的物料来源现取的分组接在后面。点内置条目在
 // 视口中央新建节点，拖出时载荷里的 payload 是节点类型，由画布这个放置目标在松手处新建；来源的条目交给那个来源插入。
 
 import type { FlowNodeType, FlowNodeTypeRegistry, FlowPoint } from '@xihan-flow/core'
@@ -48,6 +48,7 @@ export class PalettePanel {
   constructor(host: PaletteHost) {
     this.#host = host
     this.element = createGeneratedElement(host.ownerDocument, 'xh-designer-palette', { 'data-part': 'palette' })
+    this.element.searchable = true
     this.element.addEventListener('item-activate', (event) => {
       const { id, payload } = (event as DesignerPaletteEventMap['item-activate']).detail
       if (this.#sourceItems.has(id))
@@ -69,10 +70,10 @@ export class PalettePanel {
 
   update(registry: FlowNodeTypeRegistry, grouping: PaletteGrouping, t: FlowDesignerTranslations, sources: readonly FlowPaletteSource[]): void {
     this.element.readonly = this.#host.isReadonly()
-    const inputs = [registry, grouping.order, grouping.labels, t.palette, t.paletteUncategorized]
+    const inputs = [registry, grouping.order, grouping.labels, t.palette, t.paletteSearch, t.paletteNoMatches, t.paletteUncategorized]
     if (inputs.length !== this.#inputs.length || inputs.some((input, index) => input !== this.#inputs[index])) {
       this.#inputs = inputs
-      this.element.translations = { title: t.palette }
+      this.element.translations = { title: t.palette, search: t.paletteSearch, noMatches: t.paletteNoMatches }
       const { order = [], labels = {} } = grouping
       this.#builtin = groupTypes(registry.types, order).map((group): DesignerPaletteGroup => ({
         id: group.category ?? '',

@@ -38,6 +38,10 @@ export interface FlowDesignerTranslations {
   readonly minimap: string
   /** 没有类别的节点类型所在分组的标题。 */
   readonly paletteUncategorized: string
+  /** 节点面板搜索框的名称与占位文字。 */
+  readonly paletteSearch: string
+  /** 节点面板里没有搜到节点时的提示。 */
+  readonly paletteNoMatches: string
   /** 没有选中时属性面板里的提示。 */
   readonly propertiesEmpty: string
   /** 选中多个对象时属性面板标题下的一行。 */

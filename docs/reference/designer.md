@@ -269,6 +269,8 @@ const FLOW_PANELS = { palette: 'palette', outline: 'outline', properties: 'prope
 | `palette` | `string` | 物料面板的标题。 |
 | `minimap` | `string` | 小地图的名字：面板菜单与设计器的面板命令用。 |
 | `paletteUncategorized` | `string` | 没有类别的节点类型所在分组的标题。 |
+| `paletteSearch` | `string` | 节点面板搜索框的名称与占位文字。 |
+| `paletteNoMatches` | `string` | 节点面板里没有搜到节点时的提示。 |
 | `propertiesEmpty` | `string` | 没有选中时属性面板里的提示。 |
 | `edge` | `string` | 属性面板里连线的类型名。 |
 | `issuesEmpty` | `string` | 没有问题时问题列表里的提示。 |

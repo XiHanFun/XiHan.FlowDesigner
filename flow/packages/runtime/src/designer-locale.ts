@@ -51,6 +51,8 @@ export const FLOW_DESIGNER_EN_US: FlowDesignerLocale = {
   palette: 'Nodes',
   minimap: 'Minimap',
   paletteUncategorized: 'Other',
+  paletteSearch: 'Search nodes',
+  paletteNoMatches: 'No matching nodes',
   propertiesEmpty: 'Select nodes or connections to edit their properties',
   propertiesMultiple: count => `${count} items selected`,
   edge: 'Connection',
