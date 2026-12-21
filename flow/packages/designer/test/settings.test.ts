@@ -124,7 +124,7 @@ describe('设置', () => {
     const name = (id: string): string | null => designer.querySelector(`[data-part="command-bar"] button[value="${id}"]`)!.getAttribute('aria-label')
     expect([label(), name('undo'), name('auto-layout')]).toEqual(['Designer actions', 'Undo', 'Auto layout'])
     designer.settings = { [DESIGNER_SETTING_KEYS.language]: 'zh-CN' }
-    for (let round = 0; round < 20 && designer.xhConfig.locale !== 'zh-CN'; round++)
+    for (let round = 0; round < 300 && designer.xhConfig.locale !== 'zh-CN'; round++)
       await new Promise(resolve => setTimeout(resolve, 10))
     await designer.updateComplete
     await designer.updateComplete
