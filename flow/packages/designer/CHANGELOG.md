@@ -1,5 +1,13 @@
 # @xihan-flow/designer
 
+## 1.2.2
+
+### Patch Changes
+
+- ee11df1: **修复** 新手引导不按时自动开始：设计器在弹窗、选项卡里打开，挂上时画布还没有尺寸的，画布一有尺寸就自动开始引导；原先要等第一次操作才弹出来，遮罩会盖住设计器，让这次拖放落空。
+  - @xihan-flow/core@1.2.2
+  - @xihan-flow/runtime@1.2.2
+
 ## 1.2.1
 
 ### Patch Changes
