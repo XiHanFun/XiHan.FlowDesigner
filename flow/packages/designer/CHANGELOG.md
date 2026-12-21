@@ -1,5 +1,15 @@
 # @xihan-flow/designer
 
+## 1.2.1
+
+### Patch Changes
+
+- 4865c58: **修复** 画布焦点与快捷键：从节点面板拖进画布后，焦点交给画布，接着按 Ctrl / ⌘ + Z 就能撤销；点选节点、选中工具条出现后，焦点不再丢失，方向键微移与 Delete 删除照常；焦点停在工具栏、菜单栏与面板上时，带 Ctrl / ⌘ 的快捷键（撤销、重做、保存等）也生效，正在输入文字时除外。
+- 14a89ab: **调整** `@xihan-ui/*` 的 peer 依赖范围升到 `^6.3.1`，宿主要把 XiHan.UI 一起升到 6.3.1 及以上。撤销撤到底、重做到头时，焦点留在工具栏的按钮上，接着按快捷键照常起作用。
+- Updated dependencies [14a89ab]
+  - @xihan-flow/core@1.2.1
+  - @xihan-flow/runtime@1.2.1
+
 ## 1.2.0
 
 ### Minor Changes
