@@ -39,7 +39,7 @@ for (const name of files) {
 
 // 正文引用的示例：<<< @/examples/… 的文件与 #片段、<FlowDemo name="…" /> 的示例都要存在，缺了的片段 VitePress 只会渲染成空白。
 const docsDir = new URL('../', import.meta.url)
-const pages = ['index.md', 'introduction.md', 'quickstart.md', ...(await readdir(new URL('guide/', docsDir))).map(name => `guide/${name}`)]
+const pages = ['index.md', 'introduction.md', 'preview.md', 'quickstart.md', ...(await readdir(new URL('guide/', docsDir))).map(name => `guide/${name}`)]
 let references = 0
 for (const pageName of pages.filter(item => item.endsWith('.md'))) {
   const text = await readFile(new URL(pageName, docsDir), 'utf8')

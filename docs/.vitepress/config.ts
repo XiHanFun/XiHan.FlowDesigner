@@ -123,6 +123,7 @@ const nav: DefaultTheme.NavItem[] = [
     ],
   },
   { text: '参考', link: '/reference/schema', activeMatch: '^/reference/' },
+  { text: '预览', link: '/preview', target: '_blank' },
   {
     text: '生态',
     items: [

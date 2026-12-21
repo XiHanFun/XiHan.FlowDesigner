@@ -6,7 +6,7 @@
 
 // 示例舞台：在浏览器里载入 examples/demos/<name>.ts 或 <name>.vue。.ts 示例导出 mount，挂到舞台上，卸载时调用它返回的清理函数；
 // .vue 示例是一个组件，直接渲染在舞台里。舞台里的查看器按流程图定高度：在舞台宽度下以适合窗口的缩放显示整张图。
-// 写了 fullscreen 的示例可以全屏，全屏时舞台里的设计器长到屏幕底。
+// 写了 fullscreen 的示例可以全屏，全屏时舞台里的设计器长到屏幕底；写了 page 的示例铺满窗口，用在整页预览。
 
 import type { XhFlowViewer } from '@xihan-flow/runtime'
 import type { Component } from 'vue'
@@ -18,7 +18,7 @@ interface DemoModule {
   default?: Component
 }
 
-const props = defineProps<{ name: string, fullscreen?: boolean }>()
+const props = defineProps<{ name: string, fullscreen?: boolean, page?: boolean }>()
 
 /** 查看器适合窗口时四周留的边距（屏幕像素）。 */
 const VIEWER_PADDING = 24
@@ -27,6 +27,7 @@ const demos = import.meta.glob<DemoModule>('../../examples/demos/*.{ts,vue}')
 const stage = ref<HTMLElement>()
 const component = shallowRef<Component>()
 const missing = ref(false)
+const loading = ref(true)
 let dispose: (() => void) | undefined
 let stopSizing: (() => void) | undefined
 let stopFullscreen: (() => void) | undefined
@@ -89,6 +90,7 @@ onMounted(async () => {
     return
   }
   const demo = await load()
+  loading.value = false
   if (unmounted || stage.value === undefined)
     return
   const host = stage.value
@@ -114,7 +116,10 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="flow-demo">
+  <div class="flow-demo" :class="{ 'flow-demo--page': props.page }">
+    <p v-if="props.page && loading && !missing" class="flow-demo__loading">
+      正在载入设计器…
+    </p>
     <p v-if="missing" class="flow-demo__missing">
       找不到示例 {{ props.name }}
     </p>
