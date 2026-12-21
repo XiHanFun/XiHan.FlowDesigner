@@ -698,7 +698,7 @@ function designerPage() {
     '## 注册',
     functionSection(designer, 'defineFlowDesigner'),
     '## 内置命令',
-    `内置命令登记在 ${code('FLOW_DESIGNER_EXTENSION')} 里，工具栏、右键菜单与 ${code('commandLayout')} 都按 id 引用。名称取自中文语言包；快捷键在画布有焦点时生效，Ctrl / ⌘ 在 macOS 上是 ⌘，其它系统是 Ctrl。`,
+    `内置命令登记在 ${code('FLOW_DESIGNER_EXTENSION')} 里，工具栏、右键菜单与 ${code('commandLayout')} 都按 id 引用。名称取自中文语言包；快捷键在画布有焦点时生效，带 Ctrl / ⌘ 的在工具栏、菜单栏与面板上也生效，正在输入文字时除外；Ctrl / ⌘ 在 macOS 上是 ⌘，其它系统是 Ctrl。`,
     commandTable(extensions),
     layoutSection(extensions, 'FLOW_TOOLBAR_LAYOUT'),
     functionSection(extensions, 'flowToolbarLayout'),

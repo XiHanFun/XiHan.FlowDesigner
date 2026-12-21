@@ -31,8 +31,8 @@ description: 实现、重构、修复或测试 XiHan.FlowDesigner 的流程定�
 
 ## 改完要做的
 
-1. 测试：core 在 Node 里测，runtime 与 designer 的用例文件头写 `// @vitest-environment jsdom`；改行为先写会失败的用例。
-2. 门禁（在 `flow/`）：`pnpm lint`、`pnpm build`、`pnpm typecheck`、`pnpm test`；动了包的导出、`exports` 或依赖时加 `pnpm gate:publish`，必要时 `pnpm smoke --pack`；最后 `git diff --check`。
+1. 测试：core 在 Node 里测，runtime 与 designer 的用例文件头写 `// @vitest-environment jsdom`；焦点、真实布局与拖放写进 `flow/packages/designer/test/browser/`，在真实 Chromium 里跑；改行为先写会失败的用例。
+2. 门禁（在 `flow/`）：`pnpm lint`、`pnpm build`、`pnpm typecheck`、`pnpm test`、`pnpm test:browser`；动了包的导出、`exports` 或依赖时加 `pnpm gate:publish`，必要时 `pnpm smoke --pack`；最后 `git diff --check`。
 3. 使用者能感知的改动附一份变更集（`pnpm changeset`），中文、官方口径，级别照 `flow/.changeset/README.md`。
 4. 改了公开 API、流程定义类型、问题码或这些注释：到 `docs/` 跑 `pnpm gen` 并随改动一起提交，正文与示例同步改（`xihan-flow-docs-site`）。
 5. 一项完整功能一个提交，scope 取 `core`、`runtime`、`designer`、`docs`、`repo`。

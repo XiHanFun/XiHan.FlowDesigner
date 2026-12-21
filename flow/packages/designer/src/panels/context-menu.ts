@@ -11,13 +11,13 @@ import { createAuthoredElement } from '@xihan-ui/web-components/authoring'
 export class ContextMenuPanel {
   /** <xh-context-menu> 本身，放进画布区。 */
   readonly element: HTMLElement
-  /** 触发区：包住画布视口，承担画布的焦点与键盘。 */
+  /** 触发区：包住画布视口，视口里的按键冒泡到这里。 */
   readonly trigger: HTMLElement
   /** 放条目的容器。 */
   readonly content: HTMLElement
 
   constructor(doc: Document, viewport: HTMLElement, onSelect: (id: string) => void) {
-    this.trigger = createAuthoredElement(doc, 'div', { 'data-xh-part': 'trigger', 'data-flow-canvas': '', 'role': 'region' }, [viewport])
+    this.trigger = createAuthoredElement(doc, 'div', { 'data-xh-part': 'trigger', 'data-flow-canvas': '' }, [viewport])
     this.content = createAuthoredElement(doc, 'div', { 'data-xh-part': 'content' })
     this.element = createAuthoredElement(doc, 'xh-context-menu', { size: 'sm' }, [
       createAuthoredElement(doc, 'div', { 'data-xh-part': 'root', 'data-flow-menu-root': '' }, [

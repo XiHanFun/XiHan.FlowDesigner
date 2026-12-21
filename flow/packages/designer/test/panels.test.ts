@@ -175,7 +175,7 @@ describe('工具栏', () => {
   it('画布有焦点时按 F10 把焦点交给菜单栏，再按 F10 回到画布', async () => {
     const designer = await mount()
     await settleFrame(designer)
-    const canvas = designer.querySelector<HTMLElement>('[data-flow-canvas]')!
+    const canvas = part(designer, 'viewport')[0]!
     canvas.focus()
     const f10 = (): void => void (document.activeElement ?? canvas).dispatchEvent(new KeyboardEvent('keydown', { key: 'F10', bubbles: true, cancelable: true }))
     f10()
@@ -831,13 +831,13 @@ describe('右键菜单', () => {
     expect(menuRoot(designer).dataset.state).toBe('open')
   })
 
-  it('画布的焦点与可访问名在触发区上，Shift+F10 按当前选择换条目', async () => {
+  it('画布的焦点与可访问名在视口上，触发区不另占 Tab 位，Shift+F10 按当前选择换条目', async () => {
     const designer = await mountMenu()
-    const trigger = designer.querySelector<HTMLElement>('[data-flow-canvas]')!
-    expect([trigger.getAttribute('role'), trigger.getAttribute('aria-label'), trigger.tabIndex]).toEqual(['region', 'Flow designer', 0])
-    expect(part(designer, 'viewport')[0]!.hasAttribute('tabindex')).toBe(false)
+    const viewport = part(designer, 'viewport')[0]!
+    expect([viewport.getAttribute('role'), viewport.getAttribute('aria-label'), viewport.tabIndex]).toEqual(['region', 'Flow designer', 0])
+    await vi.waitFor(() => expect(designer.querySelector('[data-flow-canvas]')!.hasAttribute('tabindex')).toBe(false))
     designer.select({ edges: ['st'] })
-    trigger.dispatchEvent(new KeyboardEvent('keydown', { key: 'F10', shiftKey: true, bubbles: true, cancelable: true }))
+    viewport.dispatchEvent(new KeyboardEvent('keydown', { key: 'F10', shiftKey: true, bubbles: true, cancelable: true }))
     expect(items()).toEqual(['delete', 'clear-vertices(x)'])
   })
 })

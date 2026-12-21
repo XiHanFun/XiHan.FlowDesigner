@@ -95,7 +95,7 @@ function clip(type: 'copy' | 'cut' | 'paste', data: DataTransfer): Event {
 }
 
 function focusCanvas(designer: XhFlowDesigner): void {
-  designer.querySelector<HTMLElement>('[data-flow-canvas]')!.focus()
+  part(designer, 'viewport')[0]!.focus()
 }
 
 function key(designer: XhFlowDesigner, init: KeyboardEventInit): KeyboardEvent {

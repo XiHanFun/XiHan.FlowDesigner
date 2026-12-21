@@ -17,7 +17,7 @@ description: 审查 XiHan.FlowDesigner 的测试是否有价值、是否重复�
 ## 本仓专项
 
 - core 的用例跑在 Node 里，不碰 DOM；编辑操作要核「执行再执行逆操作回到原状态」，读入要核非法输入给出的问题码与路径。
-- runtime、designer 的用例在文件头写 `// @vitest-environment jsdom`。jsdom 证明不了真实布局、计算样式与动画，这类结论要到文档站的真实浏览器里核，不要在 jsdom 里断言像素。
+- runtime、designer 的用例在文件头写 `// @vitest-environment jsdom`。jsdom 证明不了真实布局、计算样式、动画与鼠标带走的焦点，这类结论写进 `test/browser/` 的浏览器用例或到文档站里核，不要在 jsdom 里断言像素。
 - 比较 DOM 元素的顺序时比文字或 id：`toEqual` 对 DOM 元素按结构比，同样的空元素换了顺序也算相等。
 - 设计器包的单条超时上限写在 `flow/packages/designer/vitest.config.ts`（约为本机最慢一条的十倍）；用例变慢先查原因，不靠继续加大上限。
 - 假定时钟只在控制时间的用例里启用，并在 `afterEach` 还原；用到 localStorage 的用例结束时清掉。

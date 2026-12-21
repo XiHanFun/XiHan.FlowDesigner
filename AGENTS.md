@@ -14,7 +14,7 @@ XiHan.FlowDesigner 是框架无关的流程设计器，以原生 Web Components 
 | pnpm | 工作区包管理 |
 | TypeScript | 类型与源码 |
 | tsdown | 库打包（ESM only） |
-| Vitest | 单元测试 |
+| Vitest | 单元测试（jsdom）与浏览器测试（Playwright 的 Chromium） |
 | Web Components（Light DOM） | 对外交付形态 |
 | ESLint + oxlint（@antfu/eslint-config） | Lint |
 
@@ -63,6 +63,7 @@ Node.js 与 pnpm 的最低版本见 `flow/package.json` 的 `engines`，其余�
 | 构建 | `pnpm build` |
 | 类型检查 | `pnpm typecheck` |
 | 单测 | `pnpm test` |
+| 浏览器测试（真实 Chromium，首次先 `pnpm exec playwright install chromium`） | `pnpm test:browser` |
 | Lint | `pnpm lint` |
 | 产物契约（publint + attw，先 build） | `pnpm gate:publish` |
 | 冒烟（在临时空项目里装包、类型检查与打包） | `pnpm smoke --pack`（要连同同级 XiHan.UI 未发版的改动一起验时加 `--ui ../../XiHan.UI/ui`） |
@@ -157,7 +158,7 @@ Node.js 与 pnpm 的最低版本见 `flow/package.json` 的 `engines`，其余�
 - 保留用户已有和无关改动；不要 reset、checkout 或清理它们。
 - 使用 Conventional Commits：`<type>(<scope>): <中文说明>`，scope 取 `core`、`runtime`、`designer`、`docs`、`repo`。
 - 提交信息只写一行标题，不写正文。说明一句话讲这次改动的结果，不超过 40 个字（汉字、字母、数字、标点各算一个，末尾的 `（ADR-NNNN）` 不计）；不再用「：」「；」往下展开，不罗列文件、成员、取值与改前改后，不写测试数量与门禁结果，这些细节写进 变更集、更新日志或 PR 描述。细则见 `commit-msg` 技能。
-- 一项完整功能一个提交；改 `flow/` 的提交前跑 `pnpm lint`、`pnpm build`、`pnpm typecheck`、`pnpm test`，改 `docs/` 的在 `docs/` 跑 `pnpm gate:gen`、`pnpm check:examples`、`pnpm lint`、`pnpm typecheck`、`pnpm build`，都要过 `git diff --check`。
+- 一项完整功能一个提交；改 `flow/` 的提交前跑 `pnpm lint`、`pnpm build`、`pnpm typecheck`、`pnpm test`、`pnpm test:browser`，改 `docs/` 的在 `docs/` 跑 `pnpm gate:gen`、`pnpm check:examples`、`pnpm lint`、`pnpm typecheck`、`pnpm build`，都要过 `git diff --check`。
 - 不推送、不发布、不创建远程 PR，除非用户明确要求。
 
 ## 禁止事项

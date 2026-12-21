@@ -72,7 +72,7 @@ import type { FlowPropertyEditor } from './panels/properties'
 import { getPortPosition, portAllows, readDocument, validateDocument } from '@xihan-flow/core'
 import { XIHAN_WORKFLOW_START_VARIABLES } from '@xihan-flow/core/presets/xihan-workflow'
 import { buildScene, createOrthogonalRouter, DEFAULT_FLOW_DESIGNER_TRANSLATIONS, defaultNodeRenderer, exportFlowImage } from '@xihan-flow/runtime'
-import { detectKbdPlatform } from '@xihan-ui/core/hotkey'
+import { detectKbdPlatform, isTypingTarget } from '@xihan-ui/core/hotkey'
 import {
   centerOn,
   commandForShortcut,
@@ -208,7 +208,7 @@ export interface FlowDesignerEventMap {
    * 没被取消时存成 flow.png 或 flow.svg 下载。
    */
   'export': CustomEvent<{ format: FlowImageFormat, blob: Blob }>
-  /** 画布有焦点时按了 Ctrl / ⌘ + S；设计器不自己保存。 */
+  /** 在设计器里按了 Ctrl / ⌘ + S，或点了保存命令；设计器不自己保存。 */
   'save': CustomEvent<Record<string, never>>
   /** 按了菜单栏最右端的关闭钮（closable 开着时）：设计器不做别的，怎么关、要不要先问未保存的修改由宿主定。 */
   'close': CustomEvent<Record<string, never>>
@@ -681,7 +681,7 @@ export class XhFlowDesigner extends XhReactiveElement {
     const layers = this.#ensureLayers()
     const t = this.#translations()
     this.#syncSettings(layers, t, changed)
-    layers.menu.trigger.setAttribute('aria-label', t.label)
+    layers.root.setAttribute('aria-label', t.label)
     if (changed.has('router'))
       this.#sceneStale = true
     if (changed.has('validateOptions'))
@@ -1268,6 +1268,10 @@ export class XhFlowDesigner extends XhReactiveElement {
     canvas.dataset.part = 'canvas'
     const root = createGeneratedElement(doc, 'div')
     root.dataset.part = 'viewport'
+    // 画布的焦点停在视口上。视口外面的右键菜单触发区在里面有别的 Tab 位（选中工具条的按钮）时会让出自己的那个，
+    // 焦点停在触发区上的话，一选中节点就丢了
+    root.tabIndex = 0
+    root.setAttribute('role', 'region')
     const world = createGeneratedElement(doc, 'div')
     world.dataset.part = 'world'
     const edges = svgLayer(doc, 'edges')
@@ -1363,6 +1367,7 @@ export class XhFlowDesigner extends XhReactiveElement {
     const menubar = createCommandMenubar<FlowDesignerContext>(doc, { menuIcon: MenuIcon })
     menubar.element.slot = 'menubar'
     frame.append(menubar.element, toolbar, palette.element, canvas, properties.element, issues.element, issueSummary, minimap.element)
+    frame.addEventListener('keydown', this.#onFrameKeyDown)
     // 宿主写在设计器上的 slot="menubar-center"（模板标题）、slot="menubar-end" 与 slot="status-end"（保存状态）转交给外框：
     // 标题在菜单栏正中，状态在状态栏右端、缩放比例的前面
     forwardFrameSlots(this, frame, ['menubar-center', 'menubar-end', 'status-end'])
@@ -2223,20 +2228,32 @@ export class XhFlowDesigner extends XhReactiveElement {
     return drag?.source === 'palette' && typeof drag.id === 'string' && this.#ensureLayers().palette.isSourceItem(drag.id) ? drag.id : undefined
   }
 
-  /** 在落点新建拖进来的节点类型；物料来源的条目交给那个来源，带上松手处的世界坐标。 */
+  /**
+   * 在落点新建拖进来的节点类型；物料来源的条目交给那个来源，带上松手处的世界坐标。
+   * 焦点先从物料交给画布再放下：接着按的撤销、删除与方向键落在画布上，来源打开对话框的，关掉后也回到画布。
+   */
   #dropAt(point: FlowPoint, payload: unknown): void {
     const sourceItem = this.#sourceItemOf(payload)
     if (sourceItem !== undefined) {
       this.#clearDrop()
-      if (!this.readonly)
-        this.#ensureLayers().palette.insert(sourceItem, this.clientToWorld(point.x, point.y))
+      if (this.readonly)
+        return
+      this.#focusCanvas()
+      this.#ensureLayers().palette.insert(sourceItem, this.clientToWorld(point.x, point.y))
       return
     }
     const type = paletteNodeType(payload)
     const target = this.#dropPreview
     this.#clearDrop()
-    if (type !== undefined && target)
-      this.#editor.addNode(type, { x: target.x, y: target.y })
+    if (type === undefined || !target)
+      return
+    this.#focusCanvas()
+    this.#editor.addNode(type, { x: target.x, y: target.y })
+  }
+
+  /** 把焦点交给画布，页面不跟着滚。 */
+  #focusCanvas(): void {
+    this.#layers?.root.focus({ preventScroll: true })
   }
 
   #clearDrop(): void {
@@ -2352,7 +2369,7 @@ export class XhFlowDesigner extends XhReactiveElement {
   readonly #onClipboard = (event: ClipboardEvent): void => {
     const data = event.clipboardData
     const root = this.getRootNode() as Document | ShadowRoot
-    if (!data || this.#gesture || !this.#layers || root.activeElement !== this.#layers.menu.trigger)
+    if (!data || this.#gesture || !this.#layers || root.activeElement !== this.#layers.root)
       return
     if (event.type === 'paste') {
       if (this.readonly)
@@ -2475,15 +2492,31 @@ export class XhFlowDesigner extends XhReactiveElement {
     // 画布里的元件（如选中工具条走位的方向键）已经接走的键不再处理
     if (this.#gesture || event.defaultPrevented)
       return
+    if (this.#runShortcut(event) || (!event.ctrlKey && !event.metaKey && !event.altKey && this.#onPlainKey(event)))
+      event.preventDefault()
+  }
+
+  /**
+   * 焦点在画布外（工具栏、菜单栏、面板）时的按键：只认带 Ctrl / ⌘ 的快捷键，单键留给那里的控件，焦点留在原处。
+   * 画布里的键由 #onKeyDown 处理；焦点在文字输入里、或控件已经处理过这个键时不接，输入框自己的撤销照旧。
+   */
+  readonly #onFrameKeyDown = (event: KeyboardEvent): void => {
+    if (this.#gesture || event.defaultPrevented || !(event.ctrlKey || event.metaKey) || isTypingTarget(event.target))
+      return
+    if (this.#layers?.menu.trigger.contains(event.target as Node | null))
+      return
+    if (this.#runShortcut(event))
+      event.preventDefault()
+  }
+
+  /** 执行快捷键命中、此刻可用的命令；没有命中时返回 false。 */
+  #runShortcut(event: KeyboardEvent): boolean {
     const context = this.#context()
     const hit = commandForShortcut(this.#model.commands.values(), event, context, this.#kbdPlatform())
-    if (hit) {
-      hit.run(context)
-      event.preventDefault()
-      return
-    }
-    if (!event.ctrlKey && !event.metaKey && !event.altKey && this.#onPlainKey(event))
-      event.preventDefault()
+    if (!hit)
+      return false
+    hit.run(context)
+    return true
   }
 
   /** 没有命令占用的单键：Backspace 删除，= 与按着 Shift 的 + 放大，方向键微移选中的节点或平移视口。 */

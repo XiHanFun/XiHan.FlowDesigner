@@ -21,6 +21,8 @@ catalog:
   jsdom: ^27.0.0
   typescript: ^6.0.3
   vitest: ^4.1.12
+  '@vitest/browser-playwright': ^4.1.12
+  playwright: ^1.66.1
   vite: ^8.3.4
   # —— @xihan-ui：各包的 peerDependencies 写与这里相同的范围，开发与测试装这里的版本 ——
   '@xihan-ui/core': ^6.3.0

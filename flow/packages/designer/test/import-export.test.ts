@@ -60,7 +60,7 @@ function drag(designer: XhFlowDesigner, type: 'dragover' | 'drop', data: DataTra
 }
 
 function focusCanvas(designer: XhFlowDesigner): void {
-  designer.querySelector<HTMLElement>('[data-flow-canvas]')!.focus()
+  part(designer, 'viewport')[0]!.focus()
 }
 
 function toolbarItems(designer: Element): string[] {
