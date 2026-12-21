@@ -1,6 +1,6 @@
 # 曦寒流程设计器 · 全站正文
 
-共 19 页。索引见 https://flow.docs.xihanfun.com/llms.txt
+共 20 页。索引见 https://flow.docs.xihanfun.com/llms.txt
 
 ---
 
@@ -9,6 +9,19 @@
 # 更新日志
 
 只记录使用者能感知的变更，按 **新增 / 调整 / 优化 / 修复 / 移除** 排列，要动手的事写在各版的「升级须知」里。`@xihan-flow/core`、`@xihan-flow/runtime`、`@xihan-flow/designer` 总是同一个版本号一起发布，逐包的完整记录见仓库里各包的 `CHANGELOG.md`。
+
+## v1.2.0（2026-12-21）
+
+面板改成选项卡，排版更紧凑，节点可以搜索。
+
+::: warning 升级须知
+- `@xihan-ui/*` 的 peer 范围改为 `^6.3.0`，宿主要把 XiHan.UI 一起升到 6.3.0 及以上
+- 存下的面板布局照样读入，但左右两栏不再能单独收起某一块，同一栏里各面板的高度不再起作用
+:::
+
+- **新增** 节点面板带搜索框，按名称过滤节点类型（见[编辑](./guide/designer#编辑)）
+- **调整** 设计器左、右、下三栏各一个面板，内容用选项卡翻页，选项卡可以拖到别的栏、调先后或浮出（见[命令与面板](./guide/designer#命令)）
+- **调整** 属性面板排得更紧：标题排在控件左边，数字、开关与颜色两条并排
 
 ## v1.1.0（2026-12-01）
 
@@ -55,6 +68,11 @@ hero:
     - theme: alt
       text: 介绍
       link: /introduction
+
+    - theme: alt
+      text: 预览
+      link: /preview
+      target: _blank
 
 features:
   - title: 框架无关
@@ -162,6 +180,18 @@ features:
 - [扩展](./guide/extensions)：节点类型、属性、编辑方式、规则、属性编辑器、命令与面板。
 - [XiHan 工作流引擎预设](./guide/xihan-workflow)：引擎活动对应的节点类型、受理人规则，以及与引擎定义互转。
 - [与宿主集成](./guide/host)：打开与保存、运行状态、权限、服务端复核与在前端框架里使用。
+
+---
+
+来源：https://flow.docs.xihanfun.com/preview
+
+# 在线预览
+
+```yaml
+layout: false
+title: 在线预览
+description: 铺满窗口的流程设计器。打开一份费用审批流程，可以直接拖节点、连线、改属性。修改不会保存。
+```
 
 ---
 
@@ -432,7 +462,7 @@ designer.schema = schema
 
 ## 编辑
 
-**新建节点**：把物料面板里的节点类型拖到画布上，在松手处新建；点条目则在视口中央新建；中央已有节点时顺着右下方错开一步，连点几次不会叠在一起，错到视口边上从左上角另起一列。物料按节点类型的类别分组，`paletteGroupOrder` 定类别的先后，`paletteGroupLabels` 给类别换显示文字。宿主也可以调用 `addNode(type, at)`。
+**新建节点**：在左栏「节点」一页找到节点类型，顶上的搜索框按名称过滤；把它拖到画布上，在松手处新建；点条目则在视口中央新建；中央已有节点时顺着右下方错开一步，连点几次不会叠在一起，错到视口边上从左上角另起一列。物料按节点类型的类别分组，`paletteGroupOrder` 定类别的先后，`paletteGroupLabels` 给类别换显示文字。宿主也可以调用 `addNode(type, at)`。
 
 **选择**：点节点或连线选中它，按住 Shift、Ctrl 或 ⌘ 点击则加选或取消；在空白处按住 Shift 拖出框选，同时按住 Ctrl 或 ⌘ 时追加到已有的选择上；点空白处清空选择。选择变化派发 `selection-change`，`getSelection()` 与 `select()` 读写选择。
 
@@ -450,7 +480,7 @@ designer.schema = schema
 
 ## 问题列表
 
-流程定义、扩展或校验选项变了之后，设计器重新校验，问题列表显示全部问题，同时派发 `issues-change`。错误与警告的条数在问题列表的面板头上，点一下只看或不看这一级。有问题的节点和连线带 `data-issue`，取值是落在它上面最严重的一级（`error` 或 `warning`）。画布上常驻一颗按这一级着色的圆点：节点画在右上角，连线画在中点的右上方，连线有标签时画在标签右上角；问题消失后圆点随之去掉。点一条问题，设计器选中问题所在的节点或连线并显露它；问题落在某个属性上时，焦点直接交给属性面板里的那个字段。
+流程定义、扩展或校验选项变了之后，设计器重新校验，问题列表显示全部问题，同时派发 `issues-change`。错误与警告的条数在问题那一栏的选项卡行右侧，点一下只看或不看这一级。有问题的节点和连线带 `data-issue`，取值是落在它上面最严重的一级（`error` 或 `warning`）。画布上常驻一颗按这一级着色的圆点：节点画在右上角，连线画在中点的右上方，连线有标签时画在标签右上角；问题消失后圆点随之去掉。点一条问题，设计器选中问题所在的节点或连线并显露它；问题落在某个属性上时，焦点直接交给属性面板里的那个字段。
 
 问题码与说明见[问题码](../reference/issues)。`validateOptions` 按问题码改写严重程度，写 `off` 即不报告：
 
@@ -515,7 +545,7 @@ designer.commandLayout = {
 }
 ```
 
-面板是物料（`palette`）、流程结构（`outline`）、属性（`properties`）、问题（`issues`）、历史记录（`history`）五张卡片与画布右下角的小地图（`minimap`），id 在包入口导出的 `FLOW_PANELS` 里。流程结构停在左栏物料下面；历史记录缺省隐藏，打开后停在右栏属性下面。`defaultLayout` 是宿主给的缺省布局：用户没存过布局时用它，「恢复默认布局」也回到它；不给时全部显示、各在缺省的位置。形状是 `@xihan-ui/designer-shell` 的 `DesignerLayout`，写了的字段整项覆盖缺省，常用的是 `hidden`（收起哪些面板）与 `docks`（各栏放哪些面板、谁先谁后）。
+面板是物料（`palette`）、流程结构（`outline`）、属性（`properties`）、问题（`issues`）、历史记录（`history`）五块面板与画布右下角的小地图（`minimap`），id 在包入口导出的 `FLOW_PANELS` 里。左、右、下三栏各有一个面板，停在同一栏的几块是它的选项卡：左栏是物料与流程结构，右栏是属性，历史记录缺省隐藏、打开后排在属性后面，下栏是问题。`defaultLayout` 是宿主给的缺省布局：用户没存过布局时用它，「恢复默认布局」也回到它；不给时全部显示、各在缺省的位置。形状是 `@xihan-ui/designer-shell` 的 `DesignerLayout`，写了的字段整项覆盖缺省，常用的是 `hidden`（收起哪些面板）与 `docks`（各栏放哪些面板、谁先谁后）。
 
 ```ts
 designer.defaultLayout = { version: 1, hidden: [FLOW_PANELS.palette, FLOW_PANELS.issues, FLOW_PANELS.minimap] }
@@ -523,7 +553,7 @@ designer.defaultLayout = { version: 1, hidden: [FLOW_PANELS.palette, FLOW_PANELS
 
 底部的状态栏左边写选中的对象：什么都没选中时是流程里有几个节点、几条连线，选中一个节点时是它的类型、位置与尺寸，选中一条连线时是连线名，选中多个时是选了几个；右边是缩放比例，点一下回到 100%。设置里关掉「状态栏」时整条不显示。
 
-物料、属性与问题列表各是一张卡片：面板头写标题，属性面板的副标题是当前编辑的对象，「?」弹出这块面板的说明，收起钮把它收成标题条（双击面板头也行），「更多」菜单里换栏、调序、浮出，「×」隐藏它；按住面板头可以拖到左、右、下另一栏，拖到画布上就浮出成小窗。工具栏与「视图」菜单里的「面板」逐块勾选显隐，另有显示或隐藏所有面板（Ctrl / ⌘ + \\）、还原面板显隐（Ctrl / ⌘ + Shift + \\）与恢复默认布局；每块面板还有一条开关命令 `panel:<面板 id>`，可以排进 `commandLayout`。
+点一下选项卡翻到那一页。选项卡行的右侧是翻开的那一页的操作钮：属性写着当前编辑的对象，「?」弹出这一页的说明。选项卡行右侧的「更多」菜单里隐藏翻开的这一页、换到别的栏、调先后或浮出成小窗；下栏另有收起钮，把整栏收成只剩选项卡一行。按住选项卡拖：在选项卡行里拖动调先后，拖到别的栏换栏，拖到画布上浮出成小窗；小窗不出外框，从「更多」菜单停靠回去。工具栏与「视图」菜单里的「面板」逐块勾选显隐，另有显示或隐藏所有面板（Ctrl / ⌘ + \\）、还原面板显隐（Ctrl / ⌘ + Shift + \\）与恢复默认布局；每块面板还有一条开关命令 `panel:<面板 id>`，可以排进 `commandLayout`。
 
 布局改了，整份写进设置的 `layout.panels`（`DESIGNER_SETTING_KEYS.layout`），和设置对话框里改一条一样派发 `settings-change`，宿主存下来、下次随 `settings` 赋回即可；给了 `settingsStorageKey` 时设计器自己存。宿主要固定布局，用 `settingsPolicy`：`layout.panels` 锁住整份，`layout.panels.<面板 id>` 藏掉或锁定一块面板。
 
@@ -600,7 +630,7 @@ export function standalone(designer: XhFlowDesigner): void {
 - **每一步带说明**：如「移动 任务 approve_1」「添加 3 个节点」「修改「名称」」「自动布局」「编辑 JSON」。单个节点写「种类 名称」（没有名称时是 id），几个节点写个数；创建副本与按住 Alt 拖动复制都写「复制」加节点；说明跟着界面语言变。撤销、重做钮的名字带上下一步的说明，如「撤销：移动 任务 approve_1」，按钮上看得见的字仍是「撤销」。
 - **合并**：在同一个属性字段里连续输入合成一步；画布有焦点时按方向键微移，同一组选中的节点一秒内连按合成一步，换了选中另起一步。
 - **快捷键**：撤销 Ctrl / ⌘ + Z，重做 Ctrl / ⌘ + Shift + Z，另认 Ctrl + Y。
-- **清空历史**：命令 `clear-history`，不上工具栏，在历史记录面板的面板头上；点了先弹确认框，确定后才清空，清空后不能再撤销到之前。
+- **清空历史**：命令 `clear-history`，不上工具栏，在历史记录那一页的选项卡行右侧；点了先弹确认框，确定后才清空，清空后不能再撤销到之前。
 - **历史记录面板**：列出每一步与起点，选一步（或起点）就一次跳过去，之后的步骤留着、可以再重做回来；只读时只能看。撤销、重做、清空与跳转之后，读屏会礼貌地读一句。宿主自己改流程定义时用 `execute(operations)`，一组操作记为一步，操作的写法见[流程定义结构](./schema#编辑操作)。
 
 流程定义每次变化派发 `schema-change`，`detail` 里是新的定义、这次的操作与种类：`execute` 是编辑，`undo`、`redo` 是撤销重做，`load` 是装载了新定义。
@@ -896,7 +926,7 @@ const panels: FlowDesignerExtension['panels'] = [
 ```
 
 - `region` 是面板占的区：`name` 不能与外框的区（`menubar`、`toolbar`、`canvas`、`status`）、内置面板（`FLOW_PANELS` 里的物料、流程结构、属性、问题、历史记录与小地图）或别的扩展的重名；`position` 是 `start`、`end`、`bottom` 之一，即左栏、右栏、下栏，同一栏的面板上下排列。
-- 写了 `title` 才画成卡片：面板头写标题，带收起、「更多」（换栏、调序、浮出、收成标题条、隐藏）与关闭钮，按住面板头能拖到别处；`icon` 用在工具栏「面板」菜单与浮出小窗的标题栏，`help` 是面板头的说明，`defaultHidden` 缺省不显示。卡片的做法见 XiHan.UI 的[面板卡片](https://ui.docs.xihanfun.com/runtime/designer-shell#面板卡片)。
+- `title` 是选项卡上的字，浮出时也是小窗的标题；停在左、右、下三栏的面板各是那一栏的一张选项卡，「更多」菜单里能换栏、调序、浮出与隐藏，按住选项卡能拖到别处。`icon` 用在工具栏「面板」菜单与浮出小窗的标题栏，`help` 是「?」里的说明，`defaultHidden` 缺省不显示。选项卡的做法见 XiHan.UI 的[面板与选项卡](https://ui.docs.xihanfun.com/runtime/designer-shell#面板与选项卡)。
 - `create` 在给 `extensions` 赋值、装上这个扩展时调用一次；之后设计器每次更新都调用 `update`，扩展被换下前调用 `destroy`。
 - 扩展面板与内置面板一样进布局：能换栏、浮出、收起与隐藏，记在设置的 `layout.panels` 里；每块各有一条开关命令 `panel:<区名>`。
 
@@ -2005,12 +2035,14 @@ const FLOW_PANELS = { palette: 'palette', outline: 'outline', properties: 'prope
 | `palette` | `string` | 物料面板的标题。 |
 | `minimap` | `string` | 小地图的名字：面板菜单与设计器的面板命令用。 |
 | `paletteUncategorized` | `string` | 没有类别的节点类型所在分组的标题。 |
+| `paletteSearch` | `string` | 节点面板搜索框的名称与占位文字。 |
+| `paletteNoMatches` | `string` | 节点面板里没有搜到节点时的提示。 |
 | `propertiesEmpty` | `string` | 没有选中时属性面板里的提示。 |
 | `edge` | `string` | 属性面板里连线的类型名。 |
 | `issuesEmpty` | `string` | 没有问题时问题列表里的提示。 |
-| `paletteHelp` | `string` | 物料面板头的帮助。 |
-| `propertiesHelp` | `string` | 属性面板头的帮助。 |
-| `issuesHelp` | `string` | 问题列表面板头的帮助。 |
+| `paletteHelp` | `string` | 物料面板的帮助。 |
+| `propertiesHelp` | `string` | 属性面板的帮助。 |
+| `issuesHelp` | `string` | 问题列表的帮助。 |
 | `settingsCanvas` | `string` | 设置里设计器自己那一页（画布）的名字。 |
 | `settingsLayoutDirection` | `string` | 设置：自动布局方向的标签。 |
 | `settingsLayoutDirectionHint` | `string` | 设置：自动布局方向的说明。 |
@@ -2367,6 +2399,7 @@ type FlowPropertyControl = PropertyControl | { readonly kind: string }
 | `default?` | `JsonValue` | 新建时写入的缺省值；不给就不写。 |
 | `visibleWhen?` | `PropertyCondition` | 显示条件；缺省总是显示。 |
 | `enabledWhen?` | `PropertyCondition` | 可用条件，写法同 visibleWhen；不满足时照样显示、但只读。缺省总是可用。 |
+| `span?` | `'half' \| 'full'` | 在属性面板里占多宽：half 占半行，相邻两条并排；full 占整行。不给时数字、开关与颜色占半行，其余占整行。只给编辑器用，内核不解释。 |
 | `meta?` | `JsonObject` | 产品自用，内核不解释。 |
 
 ### PropertyCondition {#propertycondition}
@@ -2620,7 +2653,7 @@ type FlowDesignerExporter = DesignerExporter<FlowExportContext>
 | 属性 | 类型 | 说明 |
 | --- | --- | --- |
 | `region` | `DesignerFrameRegion` | 外框的命名区，即面板的登记：名字、缺省停的栏、标题、图标、能不能挪与浮出等；追加在内置区之后。 |
-| `headerCommands?` | `readonly string[] \| ((context: Ctx) => readonly string[])` | 面板头操作区里的命令（命令 id），按命令表铺成只显示图标的一小条工具栏；给函数时每轮刷新现取。 |
+| `headerCommands?` | `readonly string[] \| ((context: Ctx) => readonly string[])` | 面板操作区里的命令（命令 id），翻开这一页时排在选项卡行的行尾，按命令表铺成只显示图标的一小条工具栏；给函数时每轮刷新现取。 |
 
 | 方法 | 说明 |
 | --- | --- |
@@ -2643,25 +2676,25 @@ type FlowDesignerExporter = DesignerExporter<FlowExportContext>
 
 ### DesignerFrameRegion {#designerframeregion}
 
-一个命名区，也就是面板的登记。区名是面板 id，同一栏的多块面板按登记顺序上下排列。
+一个命名区，也就是面板的登记。区名是面板 id；停在同一栏的面板是那一栏的选项卡，按登记顺序排开，同时只翻开一页。
 
 | 属性 | 类型 | 说明 |
 | --- | --- | --- |
 | `name` | `string` | 区名：写 slot="&lt;区名&gt;" 的子元素放进这个区，布局里也按它认面板。 |
 | `position` | `DesignerFramePosition` | 区的位置；左、右、下是面板缺省停的栏。 |
-| `size?` | `number` | 所在栏的缺省大小（百分比）：左右两栏占中间一行的宽度，下方一栏占中间一列的高度；取那一栏第一块面板的值。 |
-| `minSize?` | `number` | 拖动时所在栏的下限（百分比），缺省 10；取那一栏第一块面板的值。外框按尺寸槽算出的下限更大时以那个为准。 |
+| `size?` | `number` | 所在栏的缺省大小（百分比）：左右两栏占中间一行的宽度，下方一栏占中间一列的高度；一栏有几块面板时取最大的。 |
+| `minSize?` | `number` | 拖动时所在栏的下限（百分比），缺省 10；一栏有几块面板时取最大的。外框按尺寸槽算出的下限更大时以那个为准。 |
 | `label?` | `string` | 分隔条无障碍名称里的区名，缺省用 title，再缺省用 name。 |
-| `title?` | `string` | 面板头的标题：给了就把这块面板画成卡片，头部写标题；只对左、右、下三个位置生效。 |
-| `subtitle?` | `string` | 面板头标题下的一行副标题，如属性面板当前对象的名字。 |
-| `help?` | `string` | 面板头的帮助：给了就在右上角出帮助钮，悬停或聚焦时弹出这段说明。 |
+| `title?` | `string` | 面板的标题，也是选项卡上的字；给了标题才带操作钮，能挪、浮出与收起。只对左、右、下三个位置生效。 |
+| `subtitle?` | `string` | 选项卡行行尾的一段说明，如属性面板当前对象的名字；只在翻开这一页时显示。 |
+| `help?` | `string` | 面板的帮助：给了就在选项卡行的行尾出帮助钮，悬停或聚焦时弹出这段说明。 |
 | `icon?` | `IconRecord` | 面板的图标：面板菜单、浮出小窗的标题栏里用。 |
 | `anchor?` | `DesignerFrameOverlayAnchor` | position 为 overlay 时落在画布区的哪里，缺省 bottom-end。 |
 | `defaultHidden?` | `boolean` | 缺省不显示。 |
-| `closable?` | `boolean` | 能隐藏（面板头出关闭钮），缺省 true。 |
-| `movable?` | `boolean` | 能换栏、调序，缺省 true。 |
+| `closable?` | `boolean` | 能隐藏（「更多」菜单里有「隐藏」，焦点在选项卡上按 Delete 也行），缺省 true。 |
+| `movable?` | `boolean` | 能换栏、调先后，缺省 true。 |
 | `floatable?` | `boolean` | 能浮出成小窗，缺省 true。 |
-| `minimizable?` | `boolean` | 能收成标题条，缺省 true。 |
+| `minimizable?` | `boolean` | 能收起，缺省 true：浮出的小窗收成标题栏，下栏的面板都能收起时整栏收成选项卡一行。 |
 
 ### DesignerFramePosition {#designerframeposition}
 

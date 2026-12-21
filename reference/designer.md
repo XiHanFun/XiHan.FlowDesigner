@@ -271,12 +271,14 @@ const FLOW_PANELS = { palette: 'palette', outline: 'outline', properties: 'prope
 | `palette` | `string` | 物料面板的标题。 |
 | `minimap` | `string` | 小地图的名字：面板菜单与设计器的面板命令用。 |
 | `paletteUncategorized` | `string` | 没有类别的节点类型所在分组的标题。 |
+| `paletteSearch` | `string` | 节点面板搜索框的名称与占位文字。 |
+| `paletteNoMatches` | `string` | 节点面板里没有搜到节点时的提示。 |
 | `propertiesEmpty` | `string` | 没有选中时属性面板里的提示。 |
 | `edge` | `string` | 属性面板里连线的类型名。 |
 | `issuesEmpty` | `string` | 没有问题时问题列表里的提示。 |
-| `paletteHelp` | `string` | 物料面板头的帮助。 |
-| `propertiesHelp` | `string` | 属性面板头的帮助。 |
-| `issuesHelp` | `string` | 问题列表面板头的帮助。 |
+| `paletteHelp` | `string` | 物料面板的帮助。 |
+| `propertiesHelp` | `string` | 属性面板的帮助。 |
+| `issuesHelp` | `string` | 问题列表的帮助。 |
 | `settingsCanvas` | `string` | 设置里设计器自己那一页（画布）的名字。 |
 | `settingsLayoutDirection` | `string` | 设置：自动布局方向的标签。 |
 | `settingsLayoutDirectionHint` | `string` | 设置：自动布局方向的说明。 |

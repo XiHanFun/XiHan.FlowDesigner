@@ -6,7 +6,7 @@
 
 ## 机读资产
 
-- [llms-full.txt](https://flow.docs.xihanfun.com/llms-full.txt): 全部 19 页正文
+- [llms-full.txt](https://flow.docs.xihanfun.com/llms-full.txt): 全部 20 页正文
 - [llms-guide.txt](https://flow.docs.xihanfun.com/llms-guide.txt): 6 页指南
 - [llms-reference.txt](https://flow.docs.xihanfun.com/llms-reference.txt): 7 页参考
 - 每页 Markdown：把站点地址后缀成 `.md`，如 https://flow.docs.xihanfun.com/ai/agents.md
@@ -16,6 +16,7 @@
 - [更新日志](https://flow.docs.xihanfun.com/changelog): 只记录使用者能感知的变更，按 新增 / 调整 / 优化 / 修复 / 移除 排列，要动手的事写在各版的「升级须知」里。
 - [曦寒流程设计器](https://flow.docs.xihanfun.com/): 框架无关的流程图查看与设计
 - [介绍](https://flow.docs.xihanfun.com/introduction): 曦寒流程设计器（XiHan.FlowDesigner）是一款框架无关的流程设计器：以原生 Web Components 交付，用查看器显示流程与每个节点的运行状态，用设计器可视化编辑流程。
+- [在线预览](https://flow.docs.xihanfun.com/preview)
 - [快速开始](https://flow.docs.xihanfun.com/quickstart): 这一页在任意前端项目里装上运行时，把一张费用审批流显示出来，再逐步标出各节点的运行状态。
 
 ## AI 辅助开发
