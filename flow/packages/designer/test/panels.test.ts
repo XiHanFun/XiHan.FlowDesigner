@@ -10,7 +10,7 @@ import type { FlowDesignerContext, FlowDesignerExtension, XhFlowDesigner } from 
 import { setXhConfig } from '@xihan-ui/web-components'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { defineFlowDesigner, FLOW_DESIGNER_HELP_URL } from '../src'
-import { definitions, mount, move, part, placeCanvas, press, release, unmountAll } from './helpers'
+import { definitions, hidePanel, mount, move, panelTool, part, placeCanvas, press, release, unmountAll } from './helpers'
 
 defineFlowDesigner()
 
@@ -252,8 +252,15 @@ type FrameElement = HTMLElement & {
   panelEntries: () => readonly { name: string, locked: boolean }[]
 }
 
-describe('外框卡片', () => {
-  it('物料、属性与问题画成卡片：面板头写标题与帮助，属性面板的副标题是当前编辑的对象；零件不画自己的标题', async () => {
+describe('外框面板', () => {
+  it('左、右、下三栏各一个面板，停在一栏的面板都是它的选项卡', async () => {
+    const designer = await mount()
+    await settleFrame(designer)
+    const tabs = (dock: string): (string | null)[] => Array.from(designer.querySelectorAll(`[data-part="dock"][data-dock="${dock}"] [data-xh-part="trigger"][value]`), node => node.textContent)
+    expect(['start', 'end', 'bottom'].map(tabs)).toEqual([['Nodes', 'Flow structure'], ['Properties'], ['Problems']])
+  })
+
+  it('物料、属性与问题写标题与帮助，属性面板的副标题是当前编辑的对象；零件不画自己的标题', async () => {
     const designer = await mount()
     await settleFrame(designer)
     const frame = designer.querySelector<FrameElement>('xh-designer-frame')!
@@ -268,18 +275,18 @@ describe('外框卡片', () => {
     designer.select({ nodes: ['t'] })
     await settleFrame(designer)
     expect(region('properties').subtitle).toBe('任务 · t')
-    expect(frame.querySelector('[data-region="properties"] [data-part="panel-subtitle"]')!.textContent).toBe('任务 · t')
+    expect(panelTool(designer, 'properties', 'panel-subtitle')!.textContent).toBe('任务 · t')
     const parts = ['xh-designer-palette', 'xh-designer-properties', 'xh-designer-issues'].map(tag => designer.querySelector<HTMLElement & { headless?: boolean }>(tag)!)
     expect(parts.map(element => element.headless)).toEqual([true, true, true])
   })
 
-  it('点面板头的关闭钮隐藏这块面板：整份布局写进设置的 layout.panels 并派发 settings-change，宿主赋回 settings 照样生效', async () => {
+  it('面板「更多」菜单里隐藏这块面板：整份布局写进设置的 layout.panels 并派发 settings-change，宿主赋回 settings 照样生效', async () => {
     const designer = await mount()
     await settleFrame(designer)
     const frame = designer.querySelector<FrameElement>('xh-designer-frame')!
     const seen: { key: string, value: unknown, settings: Record<string, unknown> }[] = []
     designer.addEventListener('settings-change', event => seen.push((event as CustomEvent<{ key: string, value: unknown, settings: Record<string, unknown> }>).detail))
-    frame.querySelector<HTMLButtonElement>('[data-region="palette"] [data-part="panel-close"]')!.click()
+    await hidePanel(designer, 'palette')
     await settleFrame(designer)
     expect(seen.map(change => change.key)).toEqual(['layout.panels'])
     expect(seen[0]!.value).toMatchObject({ version: 1, hidden: ['history', 'palette'], docks: { start: ['palette', 'outline'], end: ['properties', 'history'], bottom: ['issues'] } })
@@ -301,7 +308,7 @@ describe('外框卡片', () => {
     designer.settingsPolicy = { 'layout.panels': 'locked' }
     await settleFrame(designer)
     expect(frame.panelEntries().every(entry => entry.locked)).toBe(true)
-    expect(frame.querySelector<HTMLElement>('[data-region="palette"] [data-part="panel-close"]')!.hidden).toBe(true)
+    expect(panelTool(designer, 'palette', 'panel-menu-trigger')!.hidden).toBe(true)
   })
 })
 
@@ -567,7 +574,7 @@ describe('问题列表', () => {
     return Array.from(list(designer).querySelectorAll<HTMLElement>('[data-part="issue"]'))
   }
 
-  it('列出问题，错误在前，错误、警告数在面板头里；落在属性上的带属性名，节点上标出最严重的一级', async () => {
+  it('列出问题，错误在前，错误、警告数在选项卡行的操作钮里；落在属性上的带属性名，节点上标出最严重的一级', async () => {
     const designer = await mount(element => element.extensions = [typed])
     await settle(designer)
     expect(rows(designer).map(item => [item.tagName, item.dataset.severity, item.querySelector('[data-part="issue-subject"]')!.textContent, item.querySelector('[data-part="issue-message"]')!.textContent])).toEqual([
@@ -576,7 +583,7 @@ describe('问题列表', () => {
       ['BUTTON', 'warning', '任务', 'No outgoing connection'],
       ['BUTTON', 'warning', '结束', 'Not connected'],
     ])
-    const filter = designer.querySelector('[data-region="issues"] [data-part="panel-actions"] > [data-part="filter"]')!
+    const filter = panelTool(designer, 'issues', 'panel-actions')!.querySelector(':scope > [data-part="filter"]')!
     expect(list(designer).querySelector('[data-part="filter"]')).toBeNull()
     expect(filter.querySelector('button[value="error"]')!.textContent).toBe('2 errors')
     expect(filter.querySelector('button[value="warning"]')!.textContent).toBe('2 warnings')
@@ -631,14 +638,14 @@ describe('问题列表', () => {
     expect([label().dataset.issue, label().textContent]).toEqual([undefined, '通过'])
   })
 
-  it('再给 extensions 赋值（两次）以后，错误、警告数仍在面板头里，并且在文档里', async () => {
+  it('再给 extensions 赋值（两次）以后，错误、警告数仍在操作钮里，并且在文档里', async () => {
     const designer = await mount(element => element.extensions = [typed])
     await settle(designer)
     for (let round = 0; round < 2; round++) {
       designer.extensions = [...designer.extensions!]
       await settle(designer)
     }
-    const filter = designer.querySelector<HTMLElement>('[data-region="issues"] [data-part="panel-actions"] > [data-part="filter"]')!
+    const filter = panelTool(designer, 'issues', 'panel-actions')!.querySelector<HTMLElement>(':scope > [data-part="filter"]')!
     expect(filter.isConnected).toBe(true)
     expect(filter.parentElement!.hidden).toBe(false)
     expect(filter.querySelector('button[value="error"]')!.textContent).toBe('2 errors')

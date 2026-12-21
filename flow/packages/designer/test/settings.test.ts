@@ -10,7 +10,7 @@ import { DesignerExtensionError } from '@xihan-ui/designer-kit'
 import { DESIGNER_SETTING_KEYS } from '@xihan-ui/designer-shell'
 import { afterEach, describe, expect, it } from 'vitest'
 import { defineFlowDesigner, FLOW_SETTING_KEYS, FLOW_SETTINGS_SECTION } from '../src'
-import { mount, nodes, unmountAll } from './helpers'
+import { hidePanel, mount, nodes, unmountAll } from './helpers'
 
 defineFlowDesigner()
 
@@ -32,7 +32,7 @@ function row(key: string): HTMLElement | null {
 }
 
 function pages(): string[] {
-  return Array.from(document.querySelectorAll('xh-tabs [data-xh-part="list"] > button'), button => button.getAttribute('value')!)
+  return Array.from(document.querySelectorAll('[data-scope="designer-settings"][data-part="pages"] > xh-tabs [data-xh-part="list"] > button'), button => button.getAttribute('value')!)
 }
 
 function minimapRegion(designer: Element): HTMLElement {
@@ -190,8 +190,7 @@ describe('设置', () => {
     await designer.updateComplete
     await frame.updateComplete
     expect(frame.showsPanel('status')).toBe(false)
-    frame.querySelector<HTMLButtonElement>('[data-region="palette"] [data-part="panel-close"]')!.click()
-    await designer.updateComplete
+    await hidePanel(designer, 'palette')
     expect(designer.settings).toMatchObject({ 'general.statusBar': false, 'layout.panels': { hidden: ['history', 'palette'] } })
     designer.settings = {}
     await designer.updateComplete

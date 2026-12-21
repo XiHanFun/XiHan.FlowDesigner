@@ -1356,7 +1356,7 @@ export class XhFlowDesigner extends XhReactiveElement {
     canvas.slot = 'canvas'
     properties.element.slot = 'properties'
     issues.element.slot = 'issues'
-    // 问题列表带计数的严重程度开关放进它所在卡片的面板头
+    // 问题列表带计数的严重程度开关放进它那张选项卡的操作钮里
     const issueSummary = issues.element.summary
     issueSummary.slot = 'issues-actions'
     minimap.element.slot = 'minimap'
@@ -1655,8 +1655,8 @@ export class XhFlowDesigner extends XhReactiveElement {
   }
 
   /**
-   * 外框的命名区：工具栏与画布带上本地化的区名（分隔条的无障碍名称要用）；物料、属性与问题画成卡片，面板头写标题、
-   * 图标与帮助，属性面板的副标题是当前编辑的对象；小地图是画布右下角的浮动件。设置里关了菜单栏、工具栏或状态栏时不登记它们。
+   * 外框的命名区：工具栏与画布带上本地化的区名（分隔条的无障碍名称要用）；物料、属性与问题各是一张选项卡，写标题、
+   * 图标与帮助，属性的副标题是当前编辑的对象；小地图是画布右下角的浮动件。设置里关了菜单栏、工具栏或状态栏时不登记它们。
    * 后面接扩展面板的区。
    */
   #frameRegions(t: FlowDesignerTranslations, toolbar: string, layers: Layers): readonly DesignerFrameRegion[] {

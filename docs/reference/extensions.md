@@ -211,6 +211,7 @@ type FlowPropertyControl = PropertyControl | { readonly kind: string }
 | `default?` | `JsonValue` | 新建时写入的缺省值；不给就不写。 |
 | `visibleWhen?` | `PropertyCondition` | 显示条件；缺省总是显示。 |
 | `enabledWhen?` | `PropertyCondition` | 可用条件，写法同 visibleWhen；不满足时照样显示、但只读。缺省总是可用。 |
+| `span?` | `'half' \| 'full'` | 在属性面板里占多宽：half 占半行，相邻两条并排；full 占整行。不给时数字、开关与颜色占半行，其余占整行。只给编辑器用，内核不解释。 |
 | `meta?` | `JsonObject` | 产品自用，内核不解释。 |
 
 ### PropertyCondition {#propertycondition}
@@ -464,7 +465,7 @@ type FlowDesignerExporter = DesignerExporter<FlowExportContext>
 | 属性 | 类型 | 说明 |
 | --- | --- | --- |
 | `region` | `DesignerFrameRegion` | 外框的命名区，即面板的登记：名字、缺省停的栏、标题、图标、能不能挪与浮出等；追加在内置区之后。 |
-| `headerCommands?` | `readonly string[] \| ((context: Ctx) => readonly string[])` | 面板头操作区里的命令（命令 id），按命令表铺成只显示图标的一小条工具栏；给函数时每轮刷新现取。 |
+| `headerCommands?` | `readonly string[] \| ((context: Ctx) => readonly string[])` | 面板操作区里的命令（命令 id），翻开这一页时排在选项卡行的行尾，按命令表铺成只显示图标的一小条工具栏；给函数时每轮刷新现取。 |
 
 | 方法 | 说明 |
 | --- | --- |
@@ -487,25 +488,25 @@ type FlowDesignerExporter = DesignerExporter<FlowExportContext>
 
 ### DesignerFrameRegion {#designerframeregion}
 
-一个命名区，也就是面板的登记。区名是面板 id，同一栏的多块面板按登记顺序上下排列。
+一个命名区，也就是面板的登记。区名是面板 id；停在同一栏的面板是那一栏的选项卡，按登记顺序排开，同时只翻开一页。
 
 | 属性 | 类型 | 说明 |
 | --- | --- | --- |
 | `name` | `string` | 区名：写 slot="&lt;区名&gt;" 的子元素放进这个区，布局里也按它认面板。 |
 | `position` | `DesignerFramePosition` | 区的位置；左、右、下是面板缺省停的栏。 |
-| `size?` | `number` | 所在栏的缺省大小（百分比）：左右两栏占中间一行的宽度，下方一栏占中间一列的高度；取那一栏第一块面板的值。 |
-| `minSize?` | `number` | 拖动时所在栏的下限（百分比），缺省 10；取那一栏第一块面板的值。外框按尺寸槽算出的下限更大时以那个为准。 |
+| `size?` | `number` | 所在栏的缺省大小（百分比）：左右两栏占中间一行的宽度，下方一栏占中间一列的高度；一栏有几块面板时取最大的。 |
+| `minSize?` | `number` | 拖动时所在栏的下限（百分比），缺省 10；一栏有几块面板时取最大的。外框按尺寸槽算出的下限更大时以那个为准。 |
 | `label?` | `string` | 分隔条无障碍名称里的区名，缺省用 title，再缺省用 name。 |
-| `title?` | `string` | 面板头的标题：给了就把这块面板画成卡片，头部写标题；只对左、右、下三个位置生效。 |
-| `subtitle?` | `string` | 面板头标题下的一行副标题，如属性面板当前对象的名字。 |
-| `help?` | `string` | 面板头的帮助：给了就在右上角出帮助钮，悬停或聚焦时弹出这段说明。 |
+| `title?` | `string` | 面板的标题，也是选项卡上的字；给了标题才带操作钮，能挪、浮出与收起。只对左、右、下三个位置生效。 |
+| `subtitle?` | `string` | 选项卡行行尾的一段说明，如属性面板当前对象的名字；只在翻开这一页时显示。 |
+| `help?` | `string` | 面板的帮助：给了就在选项卡行的行尾出帮助钮，悬停或聚焦时弹出这段说明。 |
 | `icon?` | `IconRecord` | 面板的图标：面板菜单、浮出小窗的标题栏里用。 |
 | `anchor?` | `DesignerFrameOverlayAnchor` | position 为 overlay 时落在画布区的哪里，缺省 bottom-end。 |
 | `defaultHidden?` | `boolean` | 缺省不显示。 |
-| `closable?` | `boolean` | 能隐藏（面板头出关闭钮），缺省 true。 |
-| `movable?` | `boolean` | 能换栏、调序，缺省 true。 |
+| `closable?` | `boolean` | 能隐藏（「更多」菜单里有「隐藏」，焦点在选项卡上按 Delete 也行），缺省 true。 |
+| `movable?` | `boolean` | 能换栏、调先后，缺省 true。 |
 | `floatable?` | `boolean` | 能浮出成小窗，缺省 true。 |
-| `minimizable?` | `boolean` | 能收成标题条，缺省 true。 |
+| `minimizable?` | `boolean` | 能收起，缺省 true：浮出的小窗收成标题栏，下栏的面板都能收起时整栏收成选项卡一行。 |
 
 ### DesignerFramePosition {#designerframeposition}
 

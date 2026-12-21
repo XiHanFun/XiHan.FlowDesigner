@@ -56,11 +56,11 @@ export interface FlowDesignerTranslations {
   readonly propertyIssue: (property: string, message: string) => string
   /** 没有问题时问题列表里的提示。 */
   readonly issuesEmpty: string
-  /** 物料面板头的帮助。 */
+  /** 物料面板的帮助。 */
   readonly paletteHelp: string
-  /** 属性面板头的帮助。 */
+  /** 属性面板的帮助。 */
   readonly propertiesHelp: string
-  /** 问题列表面板头的帮助。 */
+  /** 问题列表的帮助。 */
   readonly issuesHelp: string
   /** 设置里设计器自己那一页（画布）的名字。 */
   readonly settingsCanvas: string

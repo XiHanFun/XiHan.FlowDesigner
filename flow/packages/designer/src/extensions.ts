@@ -350,7 +350,7 @@ const OUTLINE_PANEL = createOutlinePanel<FlowDesignerContext>({
   translations: () => (resolveXhConfig(null).translations?.['xh-flow-designer']?.outline ?? DEFAULT_FLOW_DESIGNER_TRANSLATIONS.outline),
 })
 
-/** 历史记录面板：列出撤销历史，选一步就跳过去；缺省停在右栏属性下面、缺省隐藏，面板头是清空历史。 */
+/** 历史记录面板：列出撤销历史，选一步就跳过去；缺省停在右栏属性后面、缺省隐藏，操作钮是清空历史。 */
 const HISTORY_PANEL = createHistoryPanel<FlowDesignerContext>({
   snapshot: ({ designer }) => snapshotHistory(internalsOf(designer).history()),
   goTo: ({ designer }, position) => {
