@@ -1,5 +1,17 @@
 # @xihan-flow/runtime
 
+## 1.2.0
+
+### Minor Changes
+
+- 3aad98f: **新增** 节点面板带搜索框，按名称过滤节点类型。语言包新增 `paletteSearch`、`paletteNoMatches`。
+- 0dde1d4: **调整** `@xihan-ui/*` 的 peer 依赖范围升到 `^6.3.0`，宿主要把 XiHan.UI 一起升到 6.3.0 及以上。设计器的左、右、下三栏随之改成一栏一个面板，栏里的内容用选项卡翻页，选项卡可以拖到别的栏、调先后或浮出；属性面板的标题排在控件左边，数字、开关与颜色两条并排。以前存下的面板布局照样读入，同一栏里各面板的高度不再起作用。
+
+### Patch Changes
+
+- Updated dependencies [0dde1d4]
+  - @xihan-flow/core@1.2.0
+
 ## 1.1.0
 
 ### Minor Changes
