@@ -715,7 +715,10 @@ export class XhFlowDesigner extends XhReactiveElement {
     this.#checkTour()
   }
 
-  /** 画布第一次有了尺寸（铺好、显示出来）之后，看要不要自动开始新手引导；每个元素只看一次，藏着时不算，同一页里别的引导开着时不开始。 */
+  /**
+   * 画布第一次有了尺寸（铺好、显示出来）之后，看要不要自动开始新手引导；每次重画之后、画布量出尺寸的下一帧调用，每个元素只看一次，
+   * 藏着时不算。引导已经开着、或同一页里别的引导开着时不开始。
+   */
   #checkTour(): void {
     if (this.#tourChecked || this.#size() === undefined)
       return
@@ -723,8 +726,9 @@ export class XhFlowDesigner extends XhReactiveElement {
     if (this.autoTour === false || tourDoneOf(this.settings))
       return
     void this.updateComplete.then(() => {
-      if (this.isConnected && this.autoTour !== false && !tourDoneOf(this.settings))
-        this.#layers?.tour.start()
+      const tour = this.#layers?.tour
+      if (tour && !tour.running && this.isConnected && this.autoTour !== false && !tourDoneOf(this.settings))
+        tour.start()
     })
   }
 
@@ -1771,6 +1775,9 @@ export class XhFlowDesigner extends XhReactiveElement {
     this.#sizeCache = this.#measureSize()
     if (this.#layers && this.#shows('minimap'))
       this.#layers.minimap.update()
+    // 还没看过要不要开始引导：等这一轮 ResizeObserver 派发完，下一帧再看
+    if (!this.#tourChecked)
+      requestAnimationFrame(() => this.#checkTour())
     if (this.#autoView === undefined)
       return
     this.#fitPending = true

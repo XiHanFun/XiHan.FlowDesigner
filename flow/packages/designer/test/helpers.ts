@@ -33,13 +33,14 @@ export function sample(): FlowDocument {
 
 const mounted: Element[] = []
 
-export async function mount(setup: (designer: XhFlowDesigner) => void = () => {}): Promise<XhFlowDesigner> {
+/** 新建一个设计器挂进 parent（缺省是 body）；缺省关掉自动引导，要用的用例在 setup 里写回 undefined。 */
+export async function mount(setup: (designer: XhFlowDesigner) => void = () => {}, parent: Element = window.document.body): Promise<XhFlowDesigner> {
   const designer = window.document.createElement(FLOW_DESIGNER_TAG)
   designer.autoTour = false
   designer.extensions = [nodes]
   designer.schema = sample()
   setup(designer)
-  window.document.body.append(designer)
+  parent.append(designer)
   mounted.push(designer)
   await designer.updateComplete
   return designer
