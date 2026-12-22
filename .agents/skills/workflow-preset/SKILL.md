@@ -29,5 +29,5 @@ description: 修改或核对 XiHan.FlowDesigner 的 XiHan 工作流引擎预设�
 1. 先读 XiHan.Framework 那边的变化（活动类、`WorkflowActivityTypes`、定义模型），确认是新增、改名还是删除。
 2. 改 `activities.ts` / `rules.ts` / `definition.ts`；新增的文案键在 `texts.ts` 加类型，十种语言都补上。
 3. 先让一致性用例按新引擎失败，再改到通过；在 `flow/` 跑 `pnpm --filter @xihan-flow/core test`，确认 engine 那组没有跳过。
-4. `flow/` 门禁全跑；附变更集（新增活动为 `minor`，删除或改名属性键为 `major` 并写迁移）。
+4. 在 `flow/` 先跑 `pnpm test core`，受影响的下游包再逐个跑，通过后跑其余门禁；绝对禁止全量单测（见 `AGENTS.md`「分包跑，禁止全量」）；附变更集（新增活动为 `minor`，删除或改名属性键为 `major` 并写迁移）。
 5. 文档：`docs/guide/xihan-workflow.md` 的节点与属性说明、`docs/examples/schemas/` 里装了预设的示例；到 `docs/` 跑 `pnpm gen`（参考页）与 `pnpm check:examples`（它会把装了预设的示例换成引擎定义再读回，核对不变）。
