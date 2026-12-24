@@ -1,6 +1,6 @@
 # 曦寒流程设计器
 
-> 框架无关的流程设计器：以原生 Web Components 交付，流程定义是纯 JSON；查看器显示流程与运行状态，设计器可视化编辑；节点类型、属性、规则、命令与面板都经扩展登记，自带 XiHan 工作流引擎的节点预设，能与引擎定义互转。
+> 框架无关的可视化流程设计器：以原生 Web Components 交付，流程定义是纯 JSON；查看器显示流程与运行状态，设计器可视化编辑；节点类型、属性、规则、命令与面板都经扩展登记，自带 XiHan 工作流引擎的节点预设，能与引擎定义互转。
 
 本文件由文档站构建期生成，内容与仓库文档同源。
 
@@ -15,7 +15,7 @@
 
 - [更新日志](https://flow.docs.xihanfun.com/changelog): 只记录使用者能感知的变更，按 新增 / 调整 / 优化 / 修复 / 移除 排列，要动手的事写在各版的「升级须知」里。
 - [曦寒流程设计器](https://flow.docs.xihanfun.com/): 框架无关的流程图查看与设计
-- [介绍](https://flow.docs.xihanfun.com/introduction): 曦寒流程设计器（XiHan.FlowDesigner）是一款框架无关的流程设计器：以原生 Web Components 交付，用查看器显示流程与每个节点的运行状态，用设计器可视化编辑流程。
+- [介绍](https://flow.docs.xihanfun.com/introduction): 曦寒流程设计器（XiHan.FlowDesigner）是一款框架无关的可视化流程设计器：以原生 Web Components 交付，用查看器显示流程与每个节点的运行状态，用设计器可视化编辑流程。
 - [在线预览](https://flow.docs.xihanfun.com/preview)
 - [快速开始](https://flow.docs.xihanfun.com/quickstart): 这一页在任意前端项目里装上运行时，把一张费用审批流显示出来，再逐步标出各节点的运行状态。
 
