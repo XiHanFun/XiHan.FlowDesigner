@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url'
 import { defineXiHanConfig } from '@xihanfun/vitepress-theme/config'
 
 const title = '曦寒流程设计器文档'
-const description = '框架无关的流程设计器，以 Web Components 交付，自带 XiHan 工作流引擎的节点预设'
+const description = '框架无关的可视化流程设计器，基于 Web Components，Vue、React、Angular、原生 HTML 都能直接用，自带 XiHan 工作流引擎的节点预设'
 const keywords = '曦寒,曦寒懿,流程设计器,流程图,审批流,工作流,Web Components,XiHanFun,XiHan.FlowDesigner'
 
 const sourceRoot = fileURLToPath(new URL('../', import.meta.url))
@@ -209,7 +209,7 @@ export default defineXiHanConfig({
   llms: {
     title: '曦寒流程设计器',
     summary:
-      '框架无关的流程设计器：以原生 Web Components 交付，流程定义是纯 JSON；查看器显示流程与运行状态，设计器可视化编辑；节点类型、属性、规则、命令与面板都经扩展登记，自带 XiHan 工作流引擎的节点预设，能与引擎定义互转。',
+      '框架无关的可视化流程设计器：以原生 Web Components 交付，流程定义是纯 JSON；查看器显示流程与运行状态，设计器可视化编辑；节点类型、属性、规则、命令与面板都经扩展登记，自带 XiHan 工作流引擎的节点预设，能与引擎定义互转。',
     site: 'https://flow.docs.xihanfun.com',
     sections: [
       { dir: '.', label: '开始' },

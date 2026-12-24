@@ -5,7 +5,7 @@ titleTemplate: 框架无关的流程图查看与设计
 
 hero:
   name: 曦寒流程设计器
-  text: 框架无关的流程设计器
+  text: 框架无关的可视化<br>流程设计器
   tagline: 原生 Web Components · 流程定义即 JSON · 运行状态可视化 · XiHan 工作流引擎预设
   image:
     src: /images/logo.png
