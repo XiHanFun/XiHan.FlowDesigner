@@ -54,9 +54,9 @@ export interface FlowPropertyRef {
 }
 
 /** 编辑器变化：文档变化带上历史变化的种类与实际应用的操作。 */
-export type FlowEditorChange
-  = | { readonly kind: 'document', readonly cause: HistoryChangeKind, readonly document: FlowDocument, readonly operations: readonly FlowOperation[] }
-    | { readonly kind: 'selection', readonly selection: FlowSelection }
+export type FlowEditorChange =
+  | { readonly kind: 'document', readonly cause: HistoryChangeKind, readonly document: FlowDocument, readonly operations: readonly FlowOperation[] }
+  | { readonly kind: 'selection', readonly selection: FlowSelection }
 
 /** 生成新节点或新连线的 id；必须在文档内唯一。 */
 export type FlowIdFactory = (kind: 'node' | 'edge', nodeType?: string) => string
@@ -85,9 +85,9 @@ export interface FlowAddNodeInit {
 }
 
 /** 连接结果：成功时给出新连线，被约束拒绝时给出全部问题。 */
-export type FlowConnectResult
-  = | { readonly ok: true, readonly edge: FlowEdge }
-    | { readonly ok: false, readonly problems: readonly FlowConnectionProblem[] }
+export type FlowConnectResult =
+  | { readonly ok: true, readonly edge: FlowEdge }
+  | { readonly ok: false, readonly problems: readonly FlowConnectionProblem[] }
 
 /** 自动布局选项。 */
 export interface FlowAutoLayoutOptions {

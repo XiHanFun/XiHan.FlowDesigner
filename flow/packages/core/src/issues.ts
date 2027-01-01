@@ -10,28 +10,28 @@ import type { CommonIssueCode, SchemaIssue } from '@xihan-ui/designer-kit/schema
 export type FlowSchemaIssueCode = CommonIssueCode | 'document.unsupported-version'
 
 /** 按节点类型登记表校验文档时的问题码；required 与取值问题码来自节点属性检查。 */
-export type FlowValidationIssueCode
-  = | 'node.duplicate-id'
-    | 'node.unknown-type'
-    | 'edge.duplicate-id'
-    | 'edge.dangling'
-    | 'edge.unknown-port'
-    | 'edge.invalid-direction'
-    | 'edge.self-loop'
-    | 'edge.target-not-allowed'
-    | 'edge.source-not-allowed'
-    | 'node.max-incoming'
-    | 'node.max-outgoing'
-    | 'port.max-connections'
-    | 'type.min-count'
-    | 'type.max-count'
-    | 'node.isolated'
-    | 'node.missing-incoming'
-    | 'node.missing-outgoing'
-    | 'node.unreachable'
-    | 'required'
-    | 'unknown-control'
-    | PropertyValueIssueCode
+export type FlowValidationIssueCode =
+  | 'node.duplicate-id'
+  | 'node.unknown-type'
+  | 'edge.duplicate-id'
+  | 'edge.dangling'
+  | 'edge.unknown-port'
+  | 'edge.invalid-direction'
+  | 'edge.self-loop'
+  | 'edge.target-not-allowed'
+  | 'edge.source-not-allowed'
+  | 'node.max-incoming'
+  | 'node.max-outgoing'
+  | 'port.max-connections'
+  | 'type.min-count'
+  | 'type.max-count'
+  | 'node.isolated'
+  | 'node.missing-incoming'
+  | 'node.missing-outgoing'
+  | 'node.unreachable'
+  | 'required'
+  | 'unknown-control'
+  | PropertyValueIssueCode
 
 /** 全部问题码。 */
 export type FlowIssueCode = FlowSchemaIssueCode | FlowValidationIssueCode

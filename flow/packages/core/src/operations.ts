@@ -39,18 +39,18 @@ export interface FlowDocumentPatch {
 }
 
 /** 编辑操作；所有操作都是纯 JSON。 */
-export type FlowOperation
-  = | { readonly type: 'addNode', readonly node: FlowNode, readonly index?: number }
-    | { readonly type: 'removeNode', readonly id: string }
-    | { readonly type: 'moveNodes', readonly positions: readonly FlowNodePosition[] }
-    | { readonly type: 'resizeNode', readonly id: string, readonly x: number, readonly y: number, readonly width: number, readonly height: number }
-    | { readonly type: 'updateNode', readonly id: string, readonly patch: FlowNodePatch }
-    | { readonly type: 'addEdge', readonly edge: FlowEdge, readonly index?: number }
-    | { readonly type: 'removeEdge', readonly id: string }
-    | { readonly type: 'reconnectEdge', readonly id: string, readonly source?: FlowEndpoint, readonly target?: FlowEndpoint }
-    | { readonly type: 'updateEdge', readonly id: string, readonly patch: FlowEdgePatch }
-    | { readonly type: 'updateDocument', readonly patch: FlowDocumentPatch }
-    | { readonly type: 'replaceDocument', readonly document: FlowDocument }
+export type FlowOperation =
+  | { readonly type: 'addNode', readonly node: FlowNode, readonly index?: number }
+  | { readonly type: 'removeNode', readonly id: string }
+  | { readonly type: 'moveNodes', readonly positions: readonly FlowNodePosition[] }
+  | { readonly type: 'resizeNode', readonly id: string, readonly x: number, readonly y: number, readonly width: number, readonly height: number }
+  | { readonly type: 'updateNode', readonly id: string, readonly patch: FlowNodePatch }
+  | { readonly type: 'addEdge', readonly edge: FlowEdge, readonly index?: number }
+  | { readonly type: 'removeEdge', readonly id: string }
+  | { readonly type: 'reconnectEdge', readonly id: string, readonly source?: FlowEndpoint, readonly target?: FlowEndpoint }
+  | { readonly type: 'updateEdge', readonly id: string, readonly patch: FlowEdgePatch }
+  | { readonly type: 'updateDocument', readonly patch: FlowDocumentPatch }
+  | { readonly type: 'replaceDocument', readonly document: FlowDocument }
 
 /** 操作类型名。 */
 export type FlowOperationType = FlowOperation['type']
@@ -62,11 +62,11 @@ export interface FlowOperationResult {
 }
 
 /** 操作失败原因。 */
-export type FlowOperationErrorCode
-  = | 'node-not-found'
-    | 'edge-not-found'
-    | 'duplicate-id'
-    | 'invalid-operation'
+export type FlowOperationErrorCode =
+  | 'node-not-found'
+  | 'edge-not-found'
+  | 'duplicate-id'
+  | 'invalid-operation'
 
 /** 操作无法应用时抛出的错误；文档保持不变。 */
 export class FlowOperationError extends Error {

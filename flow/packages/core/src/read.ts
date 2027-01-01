@@ -12,9 +12,9 @@ import { createIssueSink, readArray, readBoolean, readJson, readNumber, readObje
 import { FLOW_DOCUMENT_VERSION } from './schema'
 
 /** 读取结果：成功时给出规范化后的文档副本，失败时给出全部结构问题。 */
-export type FlowReadResult
-  = | { readonly ok: true, readonly document: FlowDocument }
-    | { readonly ok: false, readonly issues: readonly FlowIssue<FlowSchemaIssueCode>[] }
+export type FlowReadResult =
+  | { readonly ok: true, readonly document: FlowDocument }
+  | { readonly ok: false, readonly issues: readonly FlowIssue<FlowSchemaIssueCode>[] }
 
 type Sink = IssueSink<FlowSchemaIssueCode>
 
