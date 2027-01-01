@@ -1,5 +1,16 @@
 # @xihan-flow/runtime
 
+## 1.3.0
+
+### Minor Changes
+
+- c471803: **调整** `@xihan-ui/*` 的 peer 依赖范围升到 `^6.4.0`，宿主要把 XiHan.UI 一起升到 6.4.0 及以上。设计器的确认框直接显示图标，不再垫圆底。
+
+### Patch Changes
+
+- Updated dependencies [c471803]
+  - @xihan-flow/core@1.3.0
+
 ## 1.2.2
 
 ### Patch Changes
